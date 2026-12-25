@@ -1,0 +1,98 @@
+/* Bolo uses quiet colors, lots of space, and simple controls that work on small screens. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root { font-family: 'DM Sans', sans-serif; color: #1c2925; background: #f5f6f2; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+.page-shell { max-width: 1160px; margin: 0 auto; padding: 0 42px; }
+.topbar { height: 78px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e3e6df; }
+.brand { display: flex; align-items: center; gap: 9px; color: #18382f; text-decoration: none; font-size: 24px; font-weight: 700; letter-spacing: -1.5px; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; color: #f9f8ef; background: #2c574b; border-radius: 10px 10px 10px 3px; font-size: 19px; font-weight: 500; }
+.top-note { display: flex; align-items: center; gap: 9px; color: #68746d; font-size: 12px; }
+.status-dot, .answer-dot { width: 7px; height: 7px; background: #7ca48d; border-radius: 50%; }
+.hero { padding: 62px 0 44px; max-width: 680px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: #698073; font-size: 10px; letter-spacing: 1.7px; font-weight: 700; }
+.eyebrow-line { width: 24px; height: 1px; background: #8eaa98; }
+h1 { margin: 20px 0 14px; color: #203a32; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(42px, 5.4vw, 66px); line-height: 1.12; letter-spacing: -1.7px; }
+h1 em { color: #76937f; font-weight: 500; }
+.hero > p { max-width: 490px; margin: 0; color: #68756e; font-size: 15px; line-height: 1.7; }
+.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+.card { background: #fff; border: 1px solid #e7eae4; border-radius: 14px; padding: 24px; box-shadow: 0 5px 22px #344b3d08; min-width: 0; }
+.upload-card, .summary-card { min-height: 310px; }
+.section-heading { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 23px; }
+.section-number { color: #95a397; font-size: 10px; letter-spacing: .5px; padding-top: 4px; }
+.section-heading h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.3px; }
+.section-heading p { margin: 5px 0 0; color: #89928c; font-size: 12px; }
+.dropzone { min-height: 144px; border: 1px dashed #cbd4cb; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; cursor: pointer; background: #fbfcfa; transition: border-color .2s, background .2s; text-align: center; padding: 15px; }
+.dropzone:hover, .dropzone.has-file { border-color: #779b84; background: #f7faf6; }
+.dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload-icon { display: grid; place-items: center; width: 32px; height: 32px; background: #edf3ed; color: #51775d; border-radius: 10px; font-size: 20px; }
+.drop-title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #3b4b42; font-size: 12px; font-weight: 600; }
+.drop-hint { color: #a0aaa2; font-size: 10px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 0; border-radius: 8px; font-size: 12px; font-weight: 600; min-height: 42px; padding: 0 16px; transition: background .2s, transform .2s; }
+.button:hover:not(:disabled) { transform: translateY(-1px); }
+.button:disabled { opacity: .55; cursor: not-allowed; }
+.button-dark { color: white; background: #2c5044; }
+.button-dark:hover:not(:disabled) { background: #214337; }
+.full-button { width: 100%; margin-top: 11px; }
+.full-button > span:last-child, .ask-button > span:last-child { margin-left: auto; }
+.success-note { margin-top: 14px; color: #548063; font-size: 11px; }
+.success-note span { margin-right: 5px; }
+.summary-card.is-ready, .ask-card.is-ready { border-color: #dce7dc; }
+.summary-text { margin: -2px 0 20px; color: #435248; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; line-height: 1.55; }
+.facts-heading { display: flex; align-items: center; gap: 8px; color: #8c9990; font-size: 9px; letter-spacing: 1.1px; font-weight: 700; margin-bottom: 8px; }
+.facts-heading span { display: grid; place-items: center; width: 17px; height: 17px; background: #edf3ed; border-radius: 50%; color: #52735a; font-size: 9px; letter-spacing: 0; }
+.fact-row { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid #f0f1ed; font-size: 11px; }
+.fact-row:last-child { border-bottom: 0; }
+.fact-row > span { color: #89938c; }
+.fact-row strong { color: #35443a; font-weight: 600; text-align: right; }
+.empty-state { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #a0aaa2; }
+.empty-spark { color: #9eb5a2; font-size: 24px; }
+.empty-state p { max-width: 220px; font-size: 11px; line-height: 1.6; }
+.ask-card { grid-column: 1 / -1; }
+.ask-card .section-heading { margin-bottom: 17px; }
+.ask-form textarea { width: 100%; resize: vertical; min-height: 87px; padding: 14px; border: 1px solid #e3e8e2; border-radius: 9px; outline: none; color: #304239; background: #fcfdfb; font-size: 13px; line-height: 1.5; }
+.ask-form textarea:focus { border-color: #9ab6a0; box-shadow: 0 0 0 3px #edf3ed; }
+.ask-form textarea:disabled { cursor: not-allowed; color: #a4ada6; }
+.ask-form textarea::placeholder { color: #afb7b0; }
+.ask-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 11px; }
+.mic-button { display: inline-flex; align-items: center; gap: 9px; padding: 8px 10px; border: 0; background: transparent; color: #67776c; font-size: 11px; }
+.mic-button:disabled { opacity: .55; cursor: not-allowed; }
+.mic-button.recording { color: #b14d47; }
+.ask-button { min-width: 124px; }
+.answer-box { margin-top: 21px; padding: 16px 18px; background: #f7f9f6; border-radius: 9px; min-height: 94px; }
+.answer-label { display: flex; align-items: center; gap: 7px; color: #829187; font-size: 9px; letter-spacing: 1px; font-weight: 700; }
+.answer-dot { background: #c4cec5; width: 6px; height: 6px; }
+.answer-dot.active { background: #6e9a79; }
+.answer-placeholder { color: #a2aca4; font-size: 11px; margin: 15px 0 0; }
+.answer-text { margin: 12px 0; color: #34463a; font-size: 14px; line-height: 1.6; }
+.audio-controls { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+.audio-controls audio { width: min(100%, 320px); height: 34px; }
+.play-button { display: inline-flex; align-items: center; gap: 7px; border: 0; padding: 5px 0; color: #52745a; background: transparent; font-size: 11px; font-weight: 600; }
+.play-button:first-letter { font-size: 10px; }
+.error-banner { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; border: 1px solid #f0cbc5; border-radius: 9px; background: #fff7f5; color: #9c4c42; padding: 12px 14px; font-size: 12px; }
+.error-banner > span { display: grid; place-items: center; width: 17px; height: 17px; border: 1px solid #d69187; border-radius: 50%; font-size: 10px; }
+.error-banner button { margin-left: auto; border: 0; background: transparent; color: #9c4c42; font-size: 19px; }
+.spinner { width: 13px; height: 13px; border: 2px solid #ffffff70; border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+footer { display: flex; justify-content: space-between; padding: 28px 2px 30px; color: #a0aaa2; font-size: 10px; }
+.footer-star { color: #78937e; margin-left: 4px; }
+.muted { color: #98a29a; font-size: 11px; }
+
+@media (max-width: 700px) {
+  .page-shell { padding: 0 20px; }
+  .topbar { height: 66px; }
+  .top-note { font-size: 10px; }
+  .hero { padding: 47px 0 32px; }
+  h1 { font-size: clamp(39px, 11vw, 55px); }
+  .hero > p { font-size: 13px; }
+  .workspace { grid-template-columns: 1fr; gap: 13px; }
+  .card { padding: 20px; }
+  .upload-card, .summary-card { min-height: auto; }
+  .empty-state { min-height: 140px; }
+  .ask-card { grid-column: auto; }
+  footer { gap: 12px; flex-wrap: wrap; font-size: 9px; }
+}
