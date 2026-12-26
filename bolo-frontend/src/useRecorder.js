@@ -1,4 +1,3 @@
-// This hook records microphone audio in the browser and returns it when stopped.
 import { useRef, useState } from "react";
 
 export default function useRecorder() {
@@ -6,10 +5,9 @@ export default function useRecorder() {
   const partsRef = useRef([]);
   const [isRecording, setIsRecording] = useState(false);
 
-  // Ask for microphone permission and start collecting audio chunks.
   async function startRecording() {
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      throw new Error("This browser does not support microphone recording.");
+      throw new Error("the browser does not support microphone recording.");
     }
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const recorder = new MediaRecorder(stream);
