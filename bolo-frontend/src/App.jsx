@@ -1,4 +1,3 @@
-// A small upload page. The backend only receives the file for now.
 import { useState } from "react";
 import { MAX_UPLOAD_BYTES, uploadDocument } from "./api.js";
 
