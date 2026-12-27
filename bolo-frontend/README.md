@@ -1,12 +1,14 @@
 # Bolo frontend
 
-This is the React and Vite website. It is a standalone folder and can be installed and started on its own.
+This is the dark themed React upload page. It uses Axios to send a selected PDF or image to the backend.
+
+## Start the frontend
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the URL Vite prints, usually `http://localhost:5173`. The backend must also be running at `http://localhost:5000` for upload and question features. Vite forwards `/api` requests there using `vite.config.js`.
+Open the Vite URL, usually `http://localhost:5173`. Keep the backend running at `http://localhost:5001`. Axios sends requests directly to the backend, which allows the frontend through CORS.
 
-To make a production frontend build, run `npm run build`.
+The page checks that files are under 10 MB before sending them. The backend applies the same limit too.

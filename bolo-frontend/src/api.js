@@ -1,41 +1,32 @@
-// These helpers talk to our own Express API. Sarvam's key never reaches this file.
-async function readResponse(response) {
-  if (response.status === 204) return null;
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
-    throw new Error(body.error || "Something went wrong. Please try again.");
+// The browser can upload documents up to 10 MB.
+import axios from "axios";
+
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+
+const api = axios.create({
+  baseURL: "http://localhost:5001/api",
+});
+
+// Send one document to the backend and report upload progress to the page.
+export async function uploadDocument(file, onProgress) {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  try {
+    const response = await api.post("/upload", formData, {
+      onUploadProgress(progressEvent) {
+        if (!progressEvent.total) return;
+
+        const percent = Math.round(
+          (progressEvent.loaded / progressEvent.total) * 100,
+        );
+        onProgress(percent);
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage = error.response?.data?.error;
+    throw new Error(serverMessage || "Upload failed. Please try again.");
   }
-  return response;
-}
-
-// Upload one selected PDF or image and return the summary data.
-export async function uploadDocument(file) {
-  const form = new FormData();
-  form.append("file", file);
-  const response = await readResponse(await fetch("/api/upload", { method: "POST", body: form }));
-  return response.json();
-}
-
-// Send a typed or transcribed question to the backend.
-export async function askQuestion(question) {
-  const response = await readResponse(await fetch("/api/ask", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }),
-  }));
-  return response.json();
-}
-
-// Send recorded microphone audio to the backend for transcription.
-export async function transcribeAudio(blob) {
-  const form = new FormData();
-  form.append("audio", blob, "recording.webm");
-  const response = await readResponse(await fetch("/api/stt", { method: "POST", body: form }));
-  return response.json();
-}
-
-// Ask the backend to turn the answer into playable audio.
-export async function getAnswerAudio(text, language) {
-  const response = await readResponse(await fetch("/api/tts", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, language }),
-  }));
-  return response ? response.blob() : null;
 }
