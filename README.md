@@ -1,2 +1,3 @@
-# AI-powered-document-system
+# BOLO -> AI-powered-document-system
 store your all docs in this and ask anything...about them , let it be bills, invoices , orders or anything...
+speak to get the info scattered inside your messy docs.
