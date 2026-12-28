@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "page_count": 1,
+  "pages_succeeded": 1,
+  "pages_failed": 0,
+  "pages_discarded": 0,
+  "language": "hi-IN",
+  "documents": [
+    {
+      "folder": "sample-invoice.pdf",
+      "included": true,
+      "status": "completed",
+      "page_count": 1,
+      "pages_succeeded": 1,
+      "pages_failed": 0,
+      "pages_discarded": 0
+    }
+  ]
+}
